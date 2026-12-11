@@ -17,7 +17,7 @@ In building this project I have learned:
 - A refresher on how to create Python projects and write in Python code
 
 
-## HTTP Headers Scanner
+## [HTTP Headers Scanner](https://github.com/VoidLance/Cybersecurity-Projects/tree/main/HTTP-Headers-Scanner)
 The HTTP Headers Scanner is another simple one-script Python CLI app that requests a webpage from a URL, records the headers sent back by the server, and checks those headers to ensure that they meet certain criteria for security best practices. It then generates a report of overall security of the page based on which, or how many, of the suggested headers are present.
 
 In building this project I have learned:
