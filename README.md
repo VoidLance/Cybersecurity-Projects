@@ -34,3 +34,19 @@ In building this project I have learned:
 - How to use this type of tool to audit websites for security misconfigurations
 - How to identify common security risks in web apps
 
+## Cryptographer
+The cryptographer project (crypt.c) is an extension of a string obscuration algorithm I wrote while going through Harvard's CS50 course. It takes a string and key as arguments, and optionally a salt and r value (which are generated randomly if not given). It obscures the input by reversing its order, shifting printable ASCII characters 13 positions forward (modified ROT13 Caesar across all printable ASCII), and XORing them with a salted, inverted and shifted key (with wrap-around) and the r value. It can also optionally process the obscured input using those same values in a custom BLAKE2b-based hash construction.
+
+This project is not secure and is not meant for practical use; I wanted it to be fast, use fun maths, and be a good learning base. For actual security, I would use a standard hash such as SHA-256 for general hashing, or a standardized and vetted password-hashing function like Argon2id for password storage. I would also avoid passing secrets through command-line arguments (perhaps piping then clearing logs would be a safer alternative using a similar system, but the better route is to change the system entirely). In a real workflow, password hashing would happen at the storage step, after any preprocessing, but this one would in theory be used entirely locally and manually (or with a tool to automate key cycling and secret extraction over multiple iterations), several steps before storage.
+
+As a thought experiment, I can imagine extending the obscuration idea into a password-like preprocessor. For example, it could use random symbols at random positions to create a more complex value from a weak password for a separate hashing program. The aim would be to add steps a cracking attempt would need to account for; the random choices would also add entropy. The unhashed output is reversible if the key, salt, and r values are known. With several passes of both functions using different secret values, an attacker without those values would have to guess not only the password, but also the secret values to check a candidate against the final hash. That could be computationally infeasible, but it relies on keeping those values secret and is not a security guarantee for this custom construction. The final hash itself cannot be reversed; the saved values could help test guesses, not recover the plaintext directly. This hypothetical extension is separate from the purpose of the current toy, which is purely for learning and play and does not implement that workflow.
+
+In building this project I have learned:
+- C's string-handling conventions, and the 'typedef' workaround that made them easier to read
+- How to pass command-line arguments into a program using C
+- Passing buffers to functions, using size_t to store lengths, and working with unsigned char for byte data
+- Parsing and encoding
+- How to use bitwise operations, good uses for them, and what they do
+- Using randomness sources and error handling
+- Using libraries
+- Program structure
