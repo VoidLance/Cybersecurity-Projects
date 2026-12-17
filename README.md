@@ -34,7 +34,7 @@ In building this project I have learned:
 - How to use this type of tool to audit websites for security misconfigurations
 - How to identify common security risks in web apps
 
-## Cryptographer
+## [Cryptographer](https://github.com/VoidLance/Cybersecurity-Projects/tree/main/cryptographer)
 The cryptographer project (crypt.c) is an extension of a string obscuration algorithm I wrote while going through Harvard's CS50 course. It takes a string and key as arguments, and optionally a salt and r value (which are generated randomly if not given). It obscures the input by reversing its order, shifting printable ASCII characters 13 positions forward (modified ROT13 Caesar across all printable ASCII), and XORing them with a salted, inverted and shifted key (with wrap-around) and the r value. It can also optionally process the obscured input using those same values in a custom BLAKE2b-based hash construction.
 
 This project is not secure and is not meant for practical use; I wanted it to be fast, use fun maths, and be a good learning base. For actual security, I would use a standard hash such as SHA-256 for general hashing, or a standardized and vetted password-hashing function like Argon2id for password storage. I would also avoid passing secrets through command-line arguments (perhaps piping then clearing logs would be a safer alternative using a similar system, but the better route is to change the system entirely). In a real workflow, password hashing would happen at the storage step, after any preprocessing, but this one would in theory be used entirely locally and manually (or with a tool to automate key cycling and secret extraction over multiple iterations), several steps before storage.
